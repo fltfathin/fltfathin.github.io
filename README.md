@@ -54,6 +54,13 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
+## Deploying to GitHub Pages
+
+Pushes to `master` are built and deployed automatically by the workflow in
+`.github/workflows/deploy.yml`. In the repository settings, set **Pages → Build
+and deployment → Source** to **GitHub Actions**. The site is configured for
+`https://fltfathin.github.io`.
+
 ## 👀 Want to learn more?
 
 Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
