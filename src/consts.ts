@@ -1,5 +1,11 @@
-// Place any global data in this file.
-// You can import this data from anywhere in your site by using the `import` keyword.
+export const SITE_TITLE = 'Fathin';
+export const SITE_DESCRIPTION =
+	'A personal site for Fathin: curious thoughts, practical blueprints, and ideas around invention and cybersecurity.';
 
-export const SITE_TITLE = 'Astro Blog';
-export const SITE_DESCRIPTION = 'Welcome to my website!';
+export const DEMO_POST_IDS = new Set([
+	'first-post',
+	'markdown-style-guide',
+	'second-post',
+	'third-post',
+	'using-mdx',
+]);

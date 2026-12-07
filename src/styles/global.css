@@ -5,35 +5,121 @@
  */
 
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
+	color-scheme: light;
+	--accent: #315ce8;
+	--accent-dark: #183cb7;
+	--blue: #315ce8;
+	--ink: #17243b;
+	--muted: #65728a;
+	--line: #e2e8f1;
+	--paper: #f9fafd;
+	--surface: #fff;
+	--surface-raised: #f2f5fc;
+	--surface-tint: #edf2ff;
+	--nav-surface: rgba(249, 250, 253, 0.9);
+	--line-hover: #b6c7f2;
+	--line-dashed: #cbd6e8;
+	--focus: #7997ff;
+	--selection: #dce6ff;
+	--on-accent: #fff;
+	--art-grid: #dce5f6;
+	--art-blue: #315ce8;
+	--art-node: #fff;
+	--art-ink: #17243b;
+	--art-highlight: #9eb4ff;
+	--art-line: #8198c5;
+	--art-check: #e9efff;
+	--black: 23, 36, 59;
+	--gray: 101, 114, 138;
+	--gray-light: 226, 232, 241;
+	--gray-dark: 38, 51, 72;
+	--gray-gradient: #f9fafd, #f9fafd;
 	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-		0 16px 32px rgba(var(--gray), 33%);
+		0 12px 32px rgba(23, 36, 59, 0.08), 0 2px 8px rgba(23, 36, 59, 0.04);
+}
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--accent: #a4bbff;
+	--accent-dark: #c1d0ff;
+	--blue: #a4bbff;
+	--ink: #e8eef9;
+	--muted: #aab8cf;
+	--line: #34445b;
+	--paper: #111722;
+	--surface: #182231;
+	--surface-raised: #1c293b;
+	--surface-tint: #202e45;
+	--nav-surface: rgba(17, 23, 34, 0.92);
+	--line-hover: #607ba9;
+	--line-dashed: #52627a;
+	--focus: #a4bbff;
+	--selection: #344b73;
+	--on-accent: #111722;
+	--art-grid: #2a3a52;
+	--art-blue: #a4bbff;
+	--art-node: #182231;
+	--art-ink: #e8eef9;
+	--art-highlight: #c1d0ff;
+	--art-line: #8198c5;
+	--art-check: #344b73;
+	--black: 232, 238, 249;
+	--gray: 170, 184, 207;
+	--gray-light: 41, 55, 75;
+	--gray-dark: 222, 231, 245;
+	--gray-gradient: #111722, #111722;
+	--box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) {
+		color-scheme: dark;
+		--accent: #a4bbff;
+		--accent-dark: #c1d0ff;
+		--blue: #a4bbff;
+		--ink: #e8eef9;
+		--muted: #aab8cf;
+		--line: #34445b;
+		--paper: #111722;
+		--surface: #182231;
+		--surface-raised: #1c293b;
+		--surface-tint: #202e45;
+		--nav-surface: rgba(17, 23, 34, 0.92);
+		--line-hover: #607ba9;
+		--line-dashed: #52627a;
+		--focus: #a4bbff;
+		--selection: #344b73;
+		--on-accent: #111722;
+		--art-grid: #2a3a52;
+		--art-blue: #a4bbff;
+		--art-node: #182231;
+		--art-ink: #e8eef9;
+		--art-highlight: #c1d0ff;
+		--art-line: #8198c5;
+		--art-check: #344b73;
+		--black: 232, 238, 249;
+		--gray: 170, 184, 207;
+		--gray-light: 41, 55, 75;
+		--gray-dark: 222, 231, 245;
+		--gray-gradient: #111722, #111722;
+		--box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.18);
+	}
 }
 body {
 	font-family: var(--font-atkinson);
 	margin: 0;
 	padding: 0;
 	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
+	background: var(--paper);
 	word-wrap: break-word;
 	overflow-wrap: break-word;
-	color: rgb(var(--gray-dark));
-	font-size: 20px;
-	line-height: 1.7;
+	color: var(--ink);
+	font-size: 18px;
+	line-height: 1.65;
 }
 main {
-	width: 720px;
-	max-width: calc(100% - 2em);
+	width: min(1120px, calc(100% - 3rem));
+	max-width: none;
 	margin: auto;
-	padding: 3em 1em;
+	padding: 4rem 0;
 }
 h1,
 h2,
@@ -42,17 +128,17 @@ h4,
 h5,
 h6 {
 	margin: 0 0 0.5rem 0;
-	color: rgb(var(--black));
+	color: var(--ink);
 	line-height: 1.2;
 }
 h1 {
-	font-size: 3.052em;
+	font-size: clamp(2.6rem, 6vw, 5rem);
 }
 h2 {
-	font-size: 2.441em;
+	font-size: clamp(1.8rem, 3.5vw, 2.6rem);
 }
 h3 {
-	font-size: 1.953em;
+	font-size: 1.5rem;
 }
 h4 {
 	font-size: 1.563em;
@@ -68,7 +154,7 @@ a {
 	color: var(--accent);
 }
 a:hover {
-	color: var(--accent);
+	color: var(--accent-dark);
 }
 p {
 	margin-bottom: 1em;
@@ -89,7 +175,7 @@ table {
 img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 8px;
+	border-radius: 0.75rem;
 }
 code {
 	padding: 2px 5px;
@@ -111,14 +197,23 @@ blockquote {
 }
 hr {
 	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
+	border-top: 1px solid var(--line);
+}
+::selection {
+	background: var(--selection);
+	color: var(--ink);
+}
+:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 3px;
 }
 @media (max-width: 720px) {
 	body {
-		font-size: 18px;
+		font-size: 16px;
 	}
 	main {
-		padding: 1em;
+		width: min(100% - 2rem, 1120px);
+		padding: 2.5rem 0;
 	}
 }
 
